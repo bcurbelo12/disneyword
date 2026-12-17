@@ -608,7 +608,7 @@
           <div class="breakdown">
             <div class="b-item"><span>✈️ Vuelos (tu familia)</span><strong id="costo-vuelos">USD 0</strong></div>
             <div class="b-item"><span>🎟️ Parques (<span id="lbl-cant-parques">0</span> elegidos)</span><strong id="costo-parques">USD 0</strong></div>
-            <div class="b-item"><span>🍔 Comida (por cabeza real)</span><strong id="costo-comidas">USD 0</strong></div>
+            <div class="b-item"><span>🍔 Comida (tu familia)</span><strong id="costo-comidas">USD 0</strong></div>
             <div class="b-item"><span>🏠 Casa (<span id="lbl-noches">21</span> noches) <span class="tag" id="tag-casa">1/6 ad.</span></span><strong id="costo-hotel">USD 0</strong></div>
             <div class="b-item"><span>🚗 Auto(s) + Extras <span class="tag" id="tag-auto">1/6 ad.</span></span><strong id="costo-auto-extras">USD 0</strong></div>
           </div>
@@ -879,7 +879,7 @@
       document.getElementById('weather-temp').textContent = temp.temp;
 
       document.getElementById('total-casa-display').textContent = `${a.totalViven} personas`;
-      document.getElementById('total-pagan-display').textContent = `${a.totalAdultos} adultos`;
+      document.getElementById('total-pagan-display').textContent = `${a.totalAdultos} ${a.totalAdultos === 1 ? 'adulto' : 'adultos'}`;
 
       let rec = `🔎 <strong>Buscá para ${a.totalViven}:</strong> ${a.plan.nombreCasa} + <strong>${a.plan.autosTexto}</strong>.<br>💵 Casa: <strong>${formatUSD(a.costoCasaAdultoNoche)}/noche por adulto</strong>.`;
       if (a.otrosAdultos > 0 && a.ahorroCompartir > 20) {
