@@ -924,8 +924,17 @@
       document.getElementById('costo-comidas').textContent = formatUSD(a.comidas);
       document.getElementById('costo-hotel').textContent = formatUSD(a.hotel);
       document.getElementById('costo-auto-extras').textContent = formatUSD(a.autoYExtras);
-      document.getElementById('tag-casa').textContent = `${a.misAdultos}/${a.totalAdultos} ad.`;
-      document.getElementById('tag-auto').textContent = `${a.misAdultos}/${a.totalAdultos} ad.`;
+      const elTagCasa = document.getElementById('tag-casa');
+const elTagAuto = document.getElementById('tag-auto');
+if (a.otrosAdultos > 0) {
+  elTagCasa.style.display = 'inline-block';
+  elTagAuto.style.display = 'inline-block';
+  elTagCasa.textContent = `${a.misAdultos}/${a.totalAdultos} ad.`;
+  elTagAuto.textContent = `${a.misAdultos}/${a.totalAdultos} ad.`;
+} else {
+  elTagCasa.style.display = 'none';
+  elTagAuto.style.display = 'none';
+}
       document.getElementById('lbl-total-titulo').textContent = a.otrosAdultos > 0 ? `Tu parte (${a.misAdultos} de ${a.totalAdultos} adultos 18+)` : 'Total para tu familia';
       document.getElementById('total-usd').textContent = formatUSD(a.totalUSD);
       document.getElementById('total-ars').textContent = `${formatARS(a.totalUSD * dolar)} ARS hoy`;
