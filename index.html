@@ -502,28 +502,23 @@
       <!-- COLUMNA IZQUIERDA -->
       <div>
         <!-- SECCIÓN VIAJE -->
+        <!-- SECCIÓN VIAJE (ORDEN LÓGICO: 1° Tu viaje -> 2° Fecha -> 3° Grupo) -->
         <section class="card mobile-section active" id="sec-viaje">
           <h2>👨‍👩‍👧‍👦 Armá tu viaje</h2>
 
-          <div class="group-box">
-            <div class="group-title">🏠 Casa Compartida (Todos conviven · Casa y Auto ÷ adultos 18+)</div>
-            <div class="form-row" style="margin-bottom: 0;">
-              <div>
-                <label for="adultos-extra" style="color: #e9d5ff;">Otros adultos (18+)</label>
-                <input type="number" id="adultos-extra" min="0" max="20" value="5">
-              </div>
-              <div>
-                <label for="chicos-extra" style="color: #e9d5ff;">Otros menores (0–18)</label>
-                <input type="number" id="chicos-extra" min="0" max="20" value="5">
-              </div>
-            </div>
-            <div class="mini-stats">
-              <div class="mini-stat"><span>Viven en la casa</span><strong id="total-casa-display">13 personas</strong></div>
-              <div class="mini-stat"><span>Dividen casa/auto</span><strong id="total-pagan-display">6 adultos</strong></div>
-            </div>
-            <div class="rec-box" id="house-rec"></div>
+          <!-- 1. PRIMERO: TU FAMILIA Y DURACIÓN -->
+          <div class="form-row-3">
+            <div><label for="adultos">Adultos (18+)</label><input type="number" id="adultos" min="1" value="1"></div>
+            <div><label for="menores-10-18">Menores (10–18)</label><input type="number" id="menores-10-18" min="0" value="2"></div>
+            <div><label for="infantes-0-9">Infantes (0–9)</label><input type="number" id="infantes-0-9" min="0" value="0"></div>
           </div>
 
+          <div class="form-row" style="margin-bottom: 14px;">
+            <div><label for="dias">Noches totales</label><input type="number" id="dias" min="3" max="45" value="21"></div>
+            <div><label for="meses">Meses para ahorrar</label><input type="number" id="meses" min="1" max="60" value="24"></div>
+          </div>
+
+          <!-- 2. SEGUNDO: FECHA Y CLIMA -->
           <div class="season-box">
             <div class="season-top">
               <label for="mes-viaje" style="margin:0; color:#fff;">📅 Fecha aproximada</label>
@@ -553,15 +548,24 @@
             </div>
           </div>
 
-          <div class="form-row-3">
-            <div><label for="adultos">Adultos (18+)</label><input type="number" id="adultos" min="1" value="1"></div>
-            <div><label for="menores-10-18">Menores (10–18)</label><input type="number" id="menores-10-18" min="0" value="2"></div>
-            <div><label for="infantes-0-9">Infantes (0–9)</label><input type="number" id="infantes-0-9" min="0" value="0"></div>
-          </div>
-
-          <div class="form-row">
-            <div><label for="dias">Noches totales</label><input type="number" id="dias" min="3" max="45" value="21"></div>
-            <div><label for="meses">Meses para ahorrar</label><input type="number" id="meses" min="1" max="60" value="24"></div>
+          <!-- 3. TERCERO: SI COMPARTEN CASA CON OTROS -->
+          <div class="group-box" style="margin-bottom: 0;">
+            <div class="group-title">🏠 ¿Compartís la casa con otros? (Opcional · Casa y Auto ÷ adultos 18+)</div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <div>
+                <label for="adultos-extra" style="color: #e9d5ff;">Otros adultos (18+) que se suman</label>
+                <input type="number" id="adultos-extra" min="0" max="20" value="0">
+              </div>
+              <div>
+                <label for="chicos-extra" style="color: #e9d5ff;">Otros menores (0–18) que se suman</label>
+                <input type="number" id="chicos-extra" min="0" max="20" value="0">
+              </div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat"><span>Viven en la casa</span><strong id="total-casa-display">3 personas</strong></div>
+              <div class="mini-stat"><span>Dividen casa/auto</span><strong id="total-pagan-display">1 adulto</strong></div>
+            </div>
+            <div class="rec-box" id="house-rec"></div>
           </div>
         </section>
 
