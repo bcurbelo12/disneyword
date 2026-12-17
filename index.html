@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Orlando 2028 | Trip Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070913;
+      --surface: rgba(19, 25, 43, 0.72);
+      --surface-solid: #11172a;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --pink: #ec4899;
+      --lime: #34d399;
+      --amber: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.22) 0px, transparent 48%),
+        radial-gradient(at 100% 10%, rgba(34, 211, 238, 0.18) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(236, 72, 153, 0.14) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 90px;
+    }
+
+    h1, h2, h3, .big-num, .usd, .progress-percent {
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; display: grid; gap: 18px; }
+
+    /* HEADER GLASS */
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 18px 22px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+    .dolar-pill {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 9px 14px;
+      border-radius: 16px;
+    }
+    .dolar-pill select {
+      background: rgba(7, 9, 19, 0.7); color: #fff; border: 1px solid var(--border-strong);
+      padding: 6px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; width: auto;
+    }
+    .dolar-price { text-align: right; }
+    .dolar-price span { display: block; font-size: 0.66rem; color: #a7f3d0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .dolar-price strong { font-size: 1.2rem; color: var(--lime); font-family: 'Outfit', sans-serif; }
+
+    .best-bank-link {
+      display: block; text-align: right; font-size: 0.72rem; color: var(--cyan);
+      text-decoration: none; margin-top: 5px; opacity: 0.9;
+    }
+    .best-bank-link:hover { opacity: 1; text-decoration: underline; }
+
+    /* LAYOUT */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sticky-col {
+      position: sticky;
+      top: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px; color: #fff;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 12px; align-items: end; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; align-items: end; }
+    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; line-height: 1.2; }
+
+    input[type="number"], select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(7, 9, 19, 0.65);
+      color: var(--text); font-size: 0.92rem; font-weight: 600;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: none; border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+    }
+
+    /* GROUP BOX */
+    .group-box {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.06));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 15px; border-radius: 16px; margin-bottom: 14px;
+    }
+    .group-title { font-size: 0.82rem; font-weight: 700; color: #e9d5ff; margin-bottom: 10px; }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .mini-stat {
+      background: rgba(7, 9, 19, 0.55); border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 12px; text-align: center;
+    }
+    .mini-stat span { display: block; font-size: 0.64rem; color: #c4b5fd; text-transform: uppercase; letter-spacing: 0.4px; }
+    .mini-stat strong { font-size: 0.95rem; color: var(--amber); font-family: 'Outfit', sans-serif; }
+
+    .rec-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(7, 9, 19, 0.65); border: 1px solid var(--border);
+      font-size: 0.8rem; line-height: 1.45; color: #e2e8f0;
+    }
+    .save-pill {
+      display: inline-block; margin-top: 6px; padding: 3px 9px;
+      background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7; border-radius: 999px; font-weight: 700; font-size: 0.74rem;
+    }
+
+    /* FECHA Y CLIMA */
+    .season-box {
+      background: rgba(7, 9, 19, 0.45); border: 1px solid var(--border);
+      padding: 13px; border-radius: 16px; margin-bottom: 14px;
+    }
+    .season-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge {
+      font-size: 0.64rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .badge-baja { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .badge-media { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .badge-alta { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+
+    .weather-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .weather-pill {
+      background: rgba(34, 211, 238, 0.12); color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.3); padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+    }
+    .tip-line {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 0.78rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(52, 211, 153, 0.08); border-left: 3px solid var(--lime); color: #d1fae5;
+    }
+    .btn-mini {
+      background: var(--lime); color: #052e16; border: none; padding: 5px 10px;
+      border-radius: 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    /* PARQUES CHIPS */
+    .parks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .park-chip {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(7, 9, 19, 0.55); border: 1px solid var(--border);
+      padding: 9px 11px; border-radius: 13px; cursor: pointer; transition: 0.2s;
+    }
+    .park-chip:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .park-chip:has(input:checked) {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.12));
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+    .park-chip input { width: auto; accent-color: var(--cyan); transform: scale(1.1); }
+    .park-info { display: flex; flex-direction: column; }
+    .park-info span:first-child { font-size: 0.81rem; font-weight: 700; color: #fff; }
+    .park-price { font-size: 0.69rem; color: var(--muted); }
+
+    /* FOOD & AUTO */
+    .extras-box {
+      background: rgba(7, 9, 19, 0.45); border: 1px solid var(--border);
+      padding: 14px; border-radius: 16px; margin-top: 14px;
+    }
+    .food-hint { font-size: 0.75rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+    .food-hint strong { color: var(--lime); }
+
+    /* BREAKDOWN & TOTAL */
+    .breakdown { display: grid; gap: 7px; font-size: 0.85rem; margin-bottom: 14px; }
+    .b-item { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+    .b-item strong { color: #fff; font-family: 'Outfit', sans-serif; font-size: 0.94rem; }
+    .tag {
+      font-size: 0.64rem; padding: 1px 6px; border-radius: 6px;
+      background: rgba(168, 85, 247, 0.18); color: #d8b4fe; margin-left: 4px;
+    }
+
+    .total-box {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      padding: 16px; border-radius: 18px; text-align: center;
+    }
+    .total-box .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--cyan); font-weight: 700; }
+    .total-box .usd { font-size: 2.1rem; font-weight: 800; color: var(--amber); margin: 2px 0; }
+    .total-box .ars { font-size: 0.92rem; color: #e2e8f0; }
+
+    /* WALLET */
+    .prog-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .progress-percent {
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .prog-bg {
+      width: 100%; height: 14px; background: rgba(7, 9, 19, 0.8);
+      border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--lime));
+      border-radius: 999px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px; }
+    .milestone {
+      background: rgba(7, 9, 19, 0.5); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 4px; text-align: center; opacity: 0.4; transition: 0.25s;
+    }
+    .milestone.unlocked {
+      opacity: 1; border-color: var(--amber); background: rgba(251, 191, 36, 0.12);
+    }
+    .milestone .icon { font-size: 1.2rem; display: block; }
+    .milestone .name { font-size: 0.68rem; font-weight: 700; display: block; margin-top: 2px; }
+    .milestone .pct { font-size: 0.62rem; color: var(--amber); }
+
+    .wallet-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat-pill {
+      background: rgba(7, 9, 19, 0.55); border: 1px solid var(--border);
+      padding: 11px 12px; border-radius: 14px;
+    }
+    .stat-pill span { display: block; font-size: 0.7rem; color: var(--muted); }
+    .stat-pill strong { font-size: 1.15rem; font-family: 'Outfit', sans-serif; color: #fff; }
+
+    .goal-box {
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 13px; border-radius: 14px; margin-bottom: 12px;
+    }
+    .goal-box p { font-size: 0.78rem; color: #fde68a; }
+    .goal-box .big-num { font-size: 1.5rem; font-weight: 800; color: #fff; margin: 2px 0; }
+
+    .add-row { display: flex; gap: 8px; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      color: #052e16; border: none; padding: 10px 16px; border-radius: 12px;
+      font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .btn-pdf {
+      width: 100%; margin-top: 12px;
+      background: linear-gradient(90deg, var(--violet), var(--pink));
+      color: #fff; border: none; padding: 12px 16px; border-radius: 14px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      box-shadow: 0 10px 24px -10px rgba(236, 72, 153, 0.55);
+    }
+    .btn-reset {
+      background: transparent; border: 1px solid rgba(244, 63, 94, 0.4); color: #fda4af;
+      font-size: 0.74rem; padding: 6px 12px; border-radius: 10px; margin-top: 10px; cursor: pointer;
+    }
+
+    .history-list { margin-top: 10px; max-height: 115px; overflow-y: auto; display: grid; gap: 6px; font-size: 0.79rem; }
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7, 9, 19, 0.55); padding: 7px 10px; border-radius: 10px; color: var(--muted);
+    }
+    .history-item strong { color: var(--lime); }
+    .btn-del { background: transparent; border: none; color: #fb7185; cursor: pointer; margin-left: 6px; }
+
+    /* MOBILE BOTTOM NAV */
+    .mobile-nav { display: none; }
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .sticky-col { position: static; }
+      .mobile-section { display: none; }
+      .mobile-section.active { display: block; }
+      .mobile-nav {
+        position: fixed; bottom: 12px; left: 12px; right: 12px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+        background: rgba(11, 15, 29, 0.9); backdrop-filter: blur(16px);
+        border: 1px solid var(--border-strong); padding: 7px; border-radius: 18px;
+        z-index: 99; box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      }
+      .mobile-nav button {
+        background: transparent; color: var(--muted); border: none;
+        padding: 9px 6px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      }
+      .mobile-nav button.active {
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.22));
+        color: #fff; border: 1px solid rgba(34, 211, 238, 0.4);
+      }
+    }
+
+    /* PRINT PDF SUMMARY (1 PAGE) */
+    .print-only { display: none; }
+    @media print {
+      @page { margin: 12mm; size: A4 portrait; }
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
+      .container > header, .container > .main-grid, .mobile-nav { display: none !important; }
+      #print-summary { display: block !important; color: #0f172a !important; }
+      .pdf-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+      .pdf-header h1 { font-size: 20pt; color: #0f172a; }
+      .pdf-meta { text-align: right; font-size: 9pt; color: #475569; }
+      .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+      .pdf-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 9.5pt; line-height: 1.5; }
+      .pdf-box h3 { font-size: 8.5pt; text-transform: uppercase; color: #475569; border-bottom: 1px solid #e2e8f0; margin-bottom: 6px; padding-bottom: 3px; }
+      .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+      .pdf-table th { text-align: left; background: #f1f5f9; padding: 8px 10px; border-bottom: 1px solid #cbd5e1; font-size: 8.5pt; text-transform: uppercase; color: #475569; }
+      .pdf-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+      .pdf-table td:last-child, .pdf-table th:last-child { text-align: right; }
+      .pdf-total { border: 2px solid #0f172a; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; background: #f8fafc; }
+      .pdf-total .usd { font-size: 18pt; font-weight: 800; }
+      .pdf-footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #e2e8f0; font-size: 8pt; color: #64748b; display: flex; justify-content: space-between; }
+    }
+
+    /* PESTAÑAS PRINCIPALES (PC + CELULAR) */
+    .top-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .top-tabs button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .top-tabs button.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.25));
+      color: #fff;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    /* ESTILOS DE LA PESTAÑA INFO & VISA */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .check-list { display: grid; gap: 8px; margin-top: 8px; }
+    .check-item {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(7, 9, 19, 0.55); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 0.85rem;
+    }
+    .check-item input { width: auto; accent-color: var(--lime); transform: scale(1.15); }
+    .check-item:has(input:checked) { opacity: 0.65; text-decoration: line-through; border-color: rgba(52, 211, 153, 0.4); }
+
+    .step-list { display: grid; gap: 8px; margin-top: 10px; font-size: 0.84rem; color: #e2e8f0; }
+    .step-item {
+      background: rgba(7, 9, 19, 0.55); border-left: 3px solid var(--cyan);
+      padding: 9px 12px; border-radius: 8px; line-height: 1.45;
+    }
+    .step-item a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .step-item a:hover { text-decoration: underline; }
+
+    .flight-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .f-badge {
+      background: rgba(7, 9, 19, 0.55); border: 1px solid var(--border);
+      padding: 10px 8px; border-radius: 12px; text-align: center;
+    }
+    .f-badge span { display: block; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+    .f-badge strong { font-size: 1rem; color: var(--amber); font-family: 'Outfit', sans-serif; }
+
+    .map-frame {
+      width: 100%; height: 260px; border: 1px solid var(--border-strong);
+      border-radius: 14px; margin-top: 10px; filter: grayscale(10%) contrast(1.05);
+    }
+
+    /* TARJETAS DE LINKS OFICIALES */
+    .official-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .official-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-decoration: none;
+      background: rgba(7, 9, 19, 0.55);
+      border: 1px solid var(--border-strong);
+      padding: 12px 14px;
+      border-radius: 14px;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .official-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+    }
+    .official-card strong {
+      font-size: 0.9rem;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .official-card span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .btn-wsp {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px -10px rgba(37, 211, 102, 0.45);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn-wsp:hover { opacity: 0.93; }
+    .btn-wsp:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- RESUMEN PDF OCULTO EN LA WEB -->
+    <div id="print-summary" class="print-only"></div>
+
+    <header>
+      <div>
+        <div class="brand-title">✨ Orlando 2028</div>
+        <p class="subtitle">Planificador grupal · Clima · División justa · Ahorro en tiempo real</p>
+      </div>
+      <div>
+        <div class="dolar-pill">
+          <select id="tipo-dolar">
+            <option value="oficial">Dólar Oficial</option>
+            <option value="bolsa">Dólar MEP</option>
+            <option value="tarjeta">Dólar Tarjeta</option>
+          </select>
+          <div class="dolar-price">
+            <span>Venta hoy</span>
+            <strong id="dolar-value">Cargando...</strong>
+          </div>
+        </div>
+        <a href="https://comparadolar.ar/" target="_blank" class="best-bank-link">🔎 Comparar bancos hoy ↗</a>
+      </div>
+    </header>
+
+    <!-- SELECTOR DE VISTA EN PC -->
+    <div class="top-tabs">
+      <button class="active" data-view="main-grid">💸 Presupuesto & Ahorro</button>
+      <button data-view="sec-info">📋 Info antes de viajar (Visa y Mapa)</button>
+    </div>
+
+    <div class="main-grid">
+      <!-- COLUMNA IZQUIERDA -->
+      <div>
+        <!-- SECCIÓN VIAJE -->
+        <section class="card mobile-section active" id="sec-viaje">
+          <h2>👨‍👩‍👧‍👦 Armá tu viaje</h2>
+
+          <div class="group-box">
+            <div class="group-title">🏠 Casa Compartida (Todos conviven · Casa y Auto ÷ adultos 18+)</div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <div>
+                <label for="adultos-extra" style="color: #e9d5ff;">Otros adultos (18+)</label>
+                <input type="number" id="adultos-extra" min="0" max="20" value="5">
+              </div>
+              <div>
+                <label for="chicos-extra" style="color: #e9d5ff;">Otros menores (0–18)</label>
+                <input type="number" id="chicos-extra" min="0" max="20" value="5">
+              </div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat"><span>Viven en la casa</span><strong id="total-casa-display">13 personas</strong></div>
+              <div class="mini-stat"><span>Dividen casa/auto</span><strong id="total-pagan-display">6 adultos</strong></div>
+            </div>
+            <div class="rec-box" id="house-rec"></div>
+          </div>
+
+          <div class="season-box">
+            <div class="season-top">
+              <label for="mes-viaje" style="margin:0; color:#fff;">📅 Fecha aproximada</label>
+              <span class="badge badge-baja" id="season-badge">Temp. Baja</span>
+            </div>
+            <select id="mes-viaje">
+              <option value="0">Enero</option>
+              <option value="1" selected>Febrero</option>
+              <option value="2">Marzo</option>
+              <option value="3">Abril</option>
+              <option value="4">Mayo</option>
+              <option value="5">Junio</option>
+              <option value="6">Julio</option>
+              <option value="7">Agosto</option>
+              <option value="8">Septiembre</option>
+              <option value="9">Octubre</option>
+              <option value="10">Noviembre</option>
+              <option value="11">Diciembre</option>
+            </select>
+            <div class="weather-line">
+              <div id="weather-desc"></div>
+              <span class="weather-pill" id="weather-temp"></span>
+            </div>
+            <div class="tip-line" id="tip-container">
+              <div id="tip-text"></div>
+              <button class="btn-mini" id="btn-apply-month" style="display:none;">Cambiar</button>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div><label for="adultos">Adultos (18+)</label><input type="number" id="adultos" min="1" value="1"></div>
+            <div><label for="menores-10-18">Menores (10–18)</label><input type="number" id="menores-10-18" min="0" value="2"></div>
+            <div><label for="infantes-0-9">Infantes (0–9)</label><input type="number" id="infantes-0-9" min="0" value="0"></div>
+          </div>
+
+          <div class="form-row">
+            <div><label for="dias">Noches totales</label><input type="number" id="dias" min="3" max="45" value="21"></div>
+            <div><label for="meses">Meses para ahorrar</label><input type="number" id="meses" min="1" max="60" value="24"></div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN PARQUES Y COMIDA -->
+        <section class="card mobile-section" id="sec-parques">
+          <h2>🎢 Parques y Comida</h2>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">En Disney y Universal, desde los 10 años se paga tarifa general.</p>
+
+          <div class="parks-grid">
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="165" data-child="155" checked><div class="park-info"><span>Magic Kingdom</span><span class="park-price">~USD 165</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="155" data-child="145" checked><div class="park-info"><span>EPCOT</span><span class="park-price">~USD 155</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="160" data-child="150" checked><div class="park-info"><span>Hollywood Studios</span><span class="park-price">~USD 160</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="140" data-child="130" checked><div class="park-info"><span>Animal Kingdom</span><span class="park-price">~USD 140</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="155" data-child="148" checked><div class="park-info"><span>Epic Universe</span><span class="park-price">~USD 155</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="135" data-child="128" checked><div class="park-info"><span>Universal Studios</span><span class="park-price">~USD 135</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="135" data-child="128"><div class="park-info"><span>Islands of Adventure</span><span class="park-price">~USD 135</span></div></label>
+            <label class="park-chip"><input type="checkbox" class="park-check" data-adult="90" data-child="82"><div class="park-info"><span>Volcano Bay</span><span class="park-price">~USD 90</span></div></label>
+          </div>
+
+          <div class="extras-box">
+            <div class="form-row" style="margin-bottom: 10px;">
+              <div>
+                <label for="estilo-comida">Modalidad de comida (por persona que come)</label>
+                <select id="estilo-comida">
+                  <option value="casa">Full Súper / Casa + Viandas (USD 14/día)</option>
+                  <option value="mixto" selected>Mixto: Casa + Afuera en parques</option>
+                  <option value="afuera">Todo afuera / Fast Food (USD 38/día)</option>
+                </select>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div><label for="nafta-total">Nafta/auto</label><input type="number" id="nafta-total" min="0" value="70"></div>
+                <div><label for="peajes-total">Peajes/auto</label><input type="number" id="peajes-total" min="0" value="40"></div>
+              </div>
+            </div>
+            <div class="food-hint" id="food-hint"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA STICKY -->
+      <div class="sticky-col mobile-section" id="sec-billetera">
+        <div class="card">
+          <h2>🧾 Resumen de tu parte</h2>
+          <div class="breakdown">
+            <div class="b-item"><span>✈️ Vuelos (tu familia)</span><strong id="costo-vuelos">USD 0</strong></div>
+            <div class="b-item"><span>🎟️ Parques (<span id="lbl-cant-parques">0</span> elegidos)</span><strong id="costo-parques">USD 0</strong></div>
+            <div class="b-item"><span>🍔 Comida (por cabeza real)</span><strong id="costo-comidas">USD 0</strong></div>
+            <div class="b-item"><span>🏠 Casa (<span id="lbl-noches">21</span> n.) <span class="tag" id="tag-casa">1/6 ad.</span></span><strong id="costo-hotel">USD 0</strong></div>
+            <div class="b-item"><span>🚗 Auto(s) + Extras <span class="tag" id="tag-auto">1/6 ad.</span></span><strong id="costo-auto-extras">USD 0</strong></div>
+          </div>
+
+          <div class="total-box">
+            <div class="label" id="lbl-total-titulo">Total para tu familia</div>
+            <div class="usd" id="total-usd">USD 0</div>
+            <div class="ars" id="total-ars">$ 0 ARS hoy</div>
+          </div>
+
+          <button class="btn-pdf" id="btn-exportar-pdf" type="button">📄 Exportar resumen a PDF (1 hoja)</button>
+          <button class="btn-wsp" id="btn-compartir-wsp" type="button">📲 Compartir resumen por WhatsApp</button>
+        </div>
+
+        <div class="card">
+          <h2>💰 Billetera y Logros</h2>
+          <div class="prog-head">
+            <span style="color:var(--muted); font-size:0.85rem;">Progreso actual</span>
+            <span class="progress-percent" id="porcentaje">0%</span>
+          </div>
+          <div class="prog-bg"><div class="prog-fill" id="progress-fill"></div></div>
+
+          <div class="milestones">
+            <div class="milestone" id="m-25"><span class="icon">✈️</span><span class="name">Vuelos</span><span class="pct">25%</span></div>
+            <div class="milestone" id="m-50"><span class="icon">🎟️</span><span class="name">Parques</span><span class="pct">50%</span></div>
+            <div class="milestone" id="m-75"><span class="icon">🏠</span><span class="name">Casa</span><span class="pct">75%</span></div>
+            <div class="milestone" id="m-100"><span class="icon">🏰</span><span class="name">¡Listos!</span><span class="pct">100%</span></div>
+          </div>
+
+          <div class="wallet-stats">
+            <div class="stat-pill"><span>Ahorrado (ARS)</span><strong id="ahorrado-ars">$ 0</strong></div>
+            <div class="stat-pill"><span>Equivale hoy</span><strong id="ahorrado-usd">USD 0</strong></div>
+          </div>
+
+          <div class="goal-box">
+            <p id="meta-texto">Para llegar en 24 meses, este mes necesitás ahorrar:</p>
+            <div class="big-num" id="cuota-mensual-ars">$ 0 ARS</div>
+            <p id="cuota-mensual-usd" style="color:var(--muted);">USD 0 / mes</p>
+          </div>
+
+          <div class="add-row">
+            <input type="number" id="nuevo-aporte" placeholder="Sumar ARS (ej: 250000)" min="1">
+            <button class="btn-primary" id="btn-sumar">+ Sumar</button>
+          </div>
+          <div class="history-list" id="historial"></div>
+          <button class="btn-reset" id="btn-reset">Borrar historial</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA: INFO ANTES DE VIAJAR -->
+    <section id="sec-info" class="mobile-section" style="display: none;">
+      <div class="info-grid">
+        <!-- VISA EEUU -->
+        <div class="card">
+          <h2>🛂 Visa de Turismo EE. UU. (B1/B2)</h2>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+            Es obligatoria para viajar con pasaporte argentino. Conviene empezarla con <strong>muchos meses de anticipación</strong>.
+          </p>
+          <div class="mini-stats" style="margin-bottom:12px;">
+            <div class="mini-stat">
+              <span>Arancel oficial (MRV)</span>
+              <strong>USD 185</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Validez (Argentina)</span>
+              <strong>Hasta 10 años</strong>
+            </div>
+          </div>
+          <div style="font-size:0.76rem; color:#fde68a; background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.3); padding:8px 10px; border-radius:10px; margin-bottom:10px;">
+            💡 El pago no es reembolsable. Se paga en pesos al valor del dólar consular oficial (referencia dic 2026: ~$314.500 ARS).
+          </div>
+          <div class="step-list">
+            <div class="step-item"><strong>1. Pasaporte al día:</strong> Verificá que no esté vencido.</div>
+            <div class="step-item"><strong>2. Formulario DS-160:</strong> Completalo online en <a href="https://ceac.state.gov/genniv/" target="_blank">ceac.state.gov ↗</a></div>
+            <div class="step-item"><strong>3. Pago y Turnos (CAS + Embajada):</strong> Registrate en <a href="https://ais.usvisa-info.com/es-ar/niv/" target="_blank">ais.usvisa-info.com ↗</a></div>
+          </div>
+        </div>
+
+        <!-- CHECKLIST INTERACTIVO -->
+        <div class="card">
+          <h2>✅ Checklist previo al viaje</h2>
+          <p style="font-size:0.82rem; color:var(--muted);">Tildá lo que ya tenés listo (se guarda en tu navegador):</p>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" class="trip-check" data-key="pasaporte"> Pasaporte argentino vigente</label>
+            <label class="check-item"><input type="checkbox" class="trip-check" data-key="visa"> Visa B1/B2 aprobada y en mano</label>
+            <label class="check-item"><input type="checkbox" class="trip-check" data-key="seguro"> Asistencia al viajero / seguro médico</label>
+            <label class="check-item"><input type="checkbox" class="trip-check" data-key="licencia"> Registro de conducir vigente (si manejás)</label>
+            <label class="check-item"><input type="checkbox" class="trip-check" data-key="vacunas"> Autorización de menores (si viaja sin ambos padres)</label>
+            <label class="check-item"><input type="checkbox" class="trip-check" data-key="esim"> Chip / eSIM con internet para Orlando</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- UBICACIÓN, VUELO Y MAPA -->
+      <div class="card" style="margin-top: 16px;">
+        <h2>🗺️ ¿Dónde queda Orlando y cuánto tarda el vuelo?</h2>
+        <div class="flight-badges">
+          <div class="f-badge"><span>Vuelo directo EZE → MIA</span><strong>~9h 20m</strong></div>
+          <div class="f-badge"><span>Auto Miami → Orlando</span><strong>~3h 45m</strong></div>
+          <div class="f-badge"><span>Diferencia horaria</span><strong>-1 a -2 hs</strong></div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); line-height:1.45;">
+          Orlando está en el centro del estado de <strong>Florida (EE. UU.)</strong>, a unos <strong>380 km al norte de Miami</strong> por la autopista <em>Florida's Turnpike</em>. Si llegan a Miami, pueden subir en auto/van alquilada (la opción más práctica para grupos grandes) o en el tren <strong>Brightline</strong> (~3 horas).
+        </p>
+        <iframe
+          class="map-frame"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?saddr=Miami,+FL,+USA&daddr=Orlando,+FL,+USA&output=embed">
+        </iframe>
+      </div>
+      <!-- PÁGINAS OFICIALES PARA VER PRECIOS Y COMPRAR ENTRADAS -->
+      <div class="card" style="margin-top: 16px;">
+        <h2>🎟️ Páginas oficiales para ver precios y comprar entradas</h2>
+        <p style="font-size:0.84rem; color:var(--muted);">
+          Los valores del presupuesto son estimados. Entrá directo a los sitios oficiales para ver el calendario exacto por fecha y sacar los tickets:
+        </p>
+        <div class="official-links">
+          <a class="official-card" href="https://disneyworld.disney.go.com/es-ar/admission/tickets/" target="_blank" rel="noopener noreferrer">
+            <strong>🏰 Disney World Oficial <span>↗</span></strong>
+            <span>Magic Kingdom, EPCOT, Hollywood Studios y Animal Kingdom.</span>
+          </a>
+          <a class="official-card" href="https://www.universalorlando.com/web-store/en/us/park-tickets" target="_blank" rel="noopener noreferrer">
+            <strong>🌎 Universal Orlando Oficial <span>↗</span></strong>
+            <span>Universal Studios, Islands of Adventure, Volcano Bay y Epic Universe.</span>
+          </a>
+          <a class="official-card" href="https://www.gobrightline.com/" target="_blank" rel="noopener noreferrer">
+            <strong>🚄 Tren Brightline (Miami–Orlando) <span>↗</span></strong>
+            <span>Alternativa rápida (~3 h 30 m) si no alquilan auto desde Miami.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BARRA INFERIOR PARA CELULAR -->
+  <nav class="mobile-nav">
+    <button class="active" data-target="sec-viaje">🏠 Viaje</button>
+    <button data-target="sec-parques">🎢 Parques</button>
+    <button data-target="sec-billetera">💰 Billetera</button>
+    <button data-target="sec-info">📋 Info</button>
+  </nav>
+
+  <script>
+    const PRECIO_VUELO_BASE = 950;
+    const TEMPORADAS = [
+      { nombre: 'Enero',      factor: 1.02, badge: 'badge-media', label: 'Temp. Media', estacion: '❄️ Invierno',  temp: '10°–22°C', tipClima: 'Fresco mañana/noche; llevá campera liviana.' },
+      { nombre: 'Febrero',    factor: 0.90, badge: 'badge-baja',  label: 'Temp. Baja',  estacion: '❄️ Invierno',  temp: '12°–24°C', tipClima: 'Agradable de día y fresco de noche. Ideal.' },
+      { nombre: 'Marzo',      factor: 1.05, badge: 'badge-media', label: 'Temp. Media', estacion: '🌸 Primavera', temp: '15°–26°C', tipClima: 'Templado y poca lluvia; cómodo para caminar.' },
+      { nombre: 'Abril',      factor: 1.00, badge: 'badge-media', label: 'Temp. Media', estacion: '🌸 Primavera', temp: '17°–28°C', tipClima: 'Cálido sin humedad extrema. Protector solar.' },
+      { nombre: 'Mayo',       factor: 0.92, badge: 'badge-baja',  label: 'Temp. Baja',  estacion: '🌸 Primavera', temp: '21°–31°C', tipClima: 'Empieza calor húmedo y chaparrones breves.' },
+      { nombre: 'Junio',      factor: 1.08, badge: 'badge-media', label: 'Temp. Media', estacion: '☀️ Verano',    temp: '24°–33°C', tipClima: 'Calor fuerte y lluvias diarias; clave piloto.' },
+      { nombre: 'Julio',      factor: 1.25, badge: 'badge-alta',  label: 'Temp. Alta',  estacion: '☀️ Verano',    temp: '25°–34°C', tipClima: 'Mucho calor y humedad; gorra y mucha agua.' },
+      { nombre: 'Agosto',     factor: 0.88, badge: 'badge-baja',  label: 'Temp. Baja',  estacion: '☀️ Verano',    temp: '25°–34°C', tipClima: 'Calor intenso y lluvias de tarde.' },
+      { nombre: 'Septiembre', factor: 0.84, badge: 'badge-baja',  label: 'Más Barato',  estacion: '🍂 Otoño',     temp: '23°–32°C', tipClima: 'Cálido y húmedo; llevá poncho/piloto.' },
+      { nombre: 'Octubre',    factor: 0.98, badge: 'badge-media', label: 'Temp. Media', estacion: '🍂 Otoño',     temp: '19°–29°C', tipClima: 'Baja la humedad; gran época para caminar.' },
+      { nombre: 'Noviembre',  factor: 0.93, badge: 'badge-baja',  label: 'Temp. Baja',  estacion: '🍂 Otoño',     temp: '15°–25°C', tipClima: 'Uno de los mejores climas del año.' },
+      { nombre: 'Diciembre',  factor: 1.28, badge: 'badge-alta',  label: 'Temp. Alta',  estacion: '❄️ Invierno',  temp: '11°–23°C', tipClima: 'Agradable de día y fresco a la noche.' }
+    ];
+
+    function obtenerPlanCasa(n) {
+      if (n <= 4) return { nombreCasa: 'Depto / Casa 2 hab.', precioNoche: 120, autosTexto: '1 SUV / Sedán', autosCant: 1, precioAutoDia: 55 };
+      if (n <= 6) return { nombreCasa: 'Casa 3 hab. (Kissimmee)', precioNoche: 155, autosTexto: '1 Minivan 7 pax', autosCant: 1, precioAutoDia: 85 };
+      if (n <= 10) return { nombreCasa: 'Casa 4 hab. c/ pileta', precioNoche: 195, autosTexto: '1 Van grande', autosCant: 1, precioAutoDia: 95 };
+      if (n <= 14) return { nombreCasa: 'Villa 5–6 hab. c/ pileta', precioNoche: 250, autosTexto: '2 Minivans', autosCant: 2, precioAutoDia: 170 };
+      return { nombreCasa: 'Mansión 7+ hab. c/ pileta', precioNoche: 330, autosTexto: '2 Vans grandes', autosCant: 2, precioAutoDia: 190 };
+    }
+
+    let cotizaciones = { oficial: 1645, bolsa: 1652, tarjeta: 2138 };
+    let ahorros = JSON.parse(localStorage.getItem('disney_ahorros_v2')) || [];
+    let mesSugerido = null;
+
+    const ids = ['adultos', 'menores-10-18', 'infantes-0-9', 'dias', 'meses', 'tipo-dolar', 'mes-viaje', 'estilo-comida', 'nafta-total', 'peajes-total', 'adultos-extra', 'chicos-extra'];
+    const inputs = ids.map(id => document.getElementById(id));
+    const parkChecks = Array.from(document.querySelectorAll('.park-check'));
+
+    const formatARS = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+    const formatUSD = n => 'USD ' + Math.round(n).toLocaleString('es-AR');
+
+    function calcularParaMes(idxMes) {
+      const factor = TEMPORADAS[idxMes].factor;
+      const misAdultos = Math.max(1, parseInt(document.getElementById('adultos').value) || 0);
+      const misMenores = Math.max(0, parseInt(document.getElementById('menores-10-18').value) || 0);
+      const misInfantes = Math.max(0, parseInt(document.getElementById('infantes-0-9').value) || 0);
+      const miFamilia = misAdultos + misMenores + misInfantes;
+
+      const otrosAdultos = Math.max(0, parseInt(document.getElementById('adultos-extra').value) || 0);
+      const otrosChicos = Math.max(0, parseInt(document.getElementById('chicos-extra').value) || 0);
+      const totalViven = miFamilia + otrosAdultos + otrosChicos;
+      const totalAdultos = misAdultos + otrosAdultos;
+
+      const dias = parseInt(document.getElementById('dias').value) || 0;
+      const estiloComida = document.getElementById('estilo-comida').value;
+      const nafta = parseFloat(document.getElementById('nafta-total').value) || 0;
+      const peajes = parseFloat(document.getElementById('peajes-total').value) || 0;
+
+      const plan = obtenerPlanCasa(totalViven);
+      const paganGeneral = misAdultos + misMenores;
+      let totalParquesBase = 0, cantParques = 0;
+      parkChecks.forEach(chk => {
+        if (chk.checked) {
+          cantParques++;
+          totalParquesBase += (paganGeneral * parseFloat(chk.dataset.adult)) + (misInfantes * parseFloat(chk.dataset.child));
+        }
+      });
+
+      const vuelos = miFamilia * PRECIO_VUELO_BASE * factor;
+      const parques = totalParquesBase * (0.85 + 0.15 * factor);
+
+      // COMIDA REALISTA POR PERSONA QUE COME (con descuento por escala mayorista)
+      const escala = totalViven >= 12 ? 0.85 : (totalViven >= 7 ? 0.92 : 1.0);
+      let comidaCasa = 0, comidaAfuera = 0;
+      if (estiloComida === 'casa') {
+        comidaCasa = miFamilia * dias * 16 * escala; // Súper/Costco + asados + viandas
+      } else if (estiloComida === 'mixto') {
+        comidaCasa = miFamilia * dias * 13 * escala; // Casa + desayunos/cenas
+        comidaAfuera = miFamilia * cantParques * 25; // Almuerzo/snack en días de parque
+      } else {
+        comidaAfuera = miFamilia * dias * 38;
+      }
+      const comidas = comidaCasa + comidaAfuera;
+
+      // CASA Y AUTO DIVIDIDOS SOLO ENTRE ADULTOS 18+
+      const propAdultos = misAdultos / totalAdultos;
+      const hotel = (dias * plan.precioNoche * factor) * propAdultos;
+      const autoYExtras = ((dias * plan.precioAutoDia * (0.9 + 0.1 * factor)) + ((nafta + peajes) * plan.autosCant)) * propAdultos;
+
+      const planSolo = obtenerPlanCasa(miFamilia);
+      const costoSolo = (dias * planSolo.precioNoche * factor) + (dias * planSolo.precioAutoDia * (0.9 + 0.1 * factor)) + nafta + peajes;
+      const ahorroCompartir = Math.max(0, costoSolo - (hotel + autoYExtras));
+
+      return {
+        vuelos, parques, comidas, comidaCasa, comidaAfuera, escala, estiloComida,
+        hotel, autoYExtras, ahorroCompartir, cantParques, totalViven, totalAdultos, misAdultos, otrosAdultos,
+        plan, miFamilia, dias, costoCasaAdultoNoche: (plan.precioNoche * factor) / totalAdultos,
+        totalUSD: vuelos + parques + comidas + hotel + autoYExtras
+      };
+    }
+
+    async function obtenerDolares() {
+      try {
+        const resp = await fetch('https://dolarapi.com/v1/dolares');
+        const lista = await resp.json();
+        lista.forEach(d => {
+          if (d.casa === 'oficial') cotizaciones.oficial = d.venta;
+          if (d.casa === 'bolsa') cotizaciones.bolsa = d.venta;
+          if (d.casa === 'tarjeta') cotizaciones.tarjeta = d.venta;
+        });
+      } catch (e) {}
+      actualizarTodo();
+    }
+
+    function actualizarTodo() {
+      const tipoDolar = document.getElementById('tipo-dolar').value;
+      const dolar = cotizaciones[tipoDolar] || 1645;
+      document.getElementById('dolar-value').textContent = formatARS(dolar);
+
+      const mesIdx = parseInt(document.getElementById('mes-viaje').value);
+      const mesesAhorro = parseInt(document.getElementById('meses').value) || 1;
+      const temp = TEMPORADAS[mesIdx];
+      const a = calcularParaMes(mesIdx);
+
+      const elBadge = document.getElementById('season-badge');
+      elBadge.textContent = temp.label; elBadge.className = 'badge ' + temp.badge;
+      document.getElementById('weather-desc').innerHTML = `<strong>${temp.estacion}:</strong> ${temp.tipClima}`;
+      document.getElementById('weather-temp').textContent = temp.temp;
+
+      document.getElementById('total-casa-display').textContent = `${a.totalViven} personas`;
+      document.getElementById('total-pagan-display').textContent = `${a.totalAdultos} adultos`;
+
+      let rec = `🔎 <strong>Buscá para ${a.totalViven}:</strong> ${a.plan.nombreCasa} + <strong>${a.plan.autosTexto}</strong>.<br>💵 Casa: <strong>${formatUSD(a.costoCasaAdultoNoche)}/noche por adulto</strong>.`;
+      if (a.otrosAdultos > 0 && a.ahorroCompartir > 20) {
+        rec += `<br><span class="save-pill">💰 Ahorrás ${formatUSD(a.ahorroCompartir)} vs. ir solos</span>`;
+      }
+      document.getElementById('house-rec').innerHTML = rec;
+
+      // Tip mes vecino
+      const nextIdx = (mesIdx + 1) % 12, prevIdx = (mesIdx + 11) % 12;
+      const cNext = calcularParaMes(nextIdx).totalUSD, cPrev = calcularParaMes(prevIdx).totalUSD;
+      let mejorIdx = null, ahorroMes = 0;
+      if (a.totalUSD - cNext > 150 && cNext <= cPrev) { mejorIdx = nextIdx; ahorroMes = a.totalUSD - cNext; }
+      else if (a.totalUSD - cPrev > 150) { mejorIdx = prevIdx; ahorroMes = a.totalUSD - cPrev; }
+
+      const elBtnApply = document.getElementById('btn-apply-month');
+      if (mejorIdx !== null) {
+        mesSugerido = mejorIdx;
+        document.getElementById('tip-text').innerHTML = `💡 En <strong>${TEMPORADAS[mejorIdx].nombre}</strong> ahorrás <strong>${formatUSD(ahorroMes)}</strong>.`;
+        elBtnApply.style.display = 'inline-block'; elBtnApply.textContent = `Probar ${TEMPORADAS[mejorIdx].nombre}`;
+      } else {
+        mesSugerido = null;
+        document.getElementById('tip-text').innerHTML = `✅ ${temp.nombre} es de las fechas más convenientes.`;
+        elBtnApply.style.display = 'none';
+      }
+
+      // Food hint realista
+      const descPct = Math.round((1 - a.escala) * 100);
+      const porDiaPers = a.dias > 0 ? (a.comidas / a.miFamilia / a.dias) : 0;
+      const elFoodHint = document.getElementById('food-hint');
+      if (a.estiloComida === 'casa') {
+        elFoodHint.innerHTML = `🛒 Cálculo por cabeza (${a.miFamilia} pers.): <strong>~USD ${porDiaPers.toFixed(1)}/día c/u</strong>${descPct > 0 ? ` · -${descPct}% escala mayorista` : ''}.`;
+      } else if (a.estiloComida === 'mixto') {
+        elFoodHint.innerHTML = `🏠 Súper/Casa: <strong>${formatUSD(a.comidaCasa)}</strong> · 🍔 ${a.cantParques} días parque: <strong>${formatUSD(a.comidaAfuera)}</strong> (~USD ${porDiaPers.toFixed(1)}/día c/u).`;
+      } else {
+        elFoodHint.innerHTML = `🍽️ Sin súper común: <strong>~USD ${porDiaPers.toFixed(1)}/día por persona</strong> afuera.`;
+      }
+
+      document.getElementById('lbl-noches').textContent = a.dias;
+      document.getElementById('lbl-cant-parques').textContent = a.cantParques;
+      document.getElementById('costo-vuelos').textContent = formatUSD(a.vuelos);
+      document.getElementById('costo-parques').textContent = formatUSD(a.parques);
+      document.getElementById('costo-comidas').textContent = formatUSD(a.comidas);
+      document.getElementById('costo-hotel').textContent = formatUSD(a.hotel);
+      document.getElementById('costo-auto-extras').textContent = formatUSD(a.autoYExtras);
+      document.getElementById('tag-casa').textContent = `${a.misAdultos}/${a.totalAdultos} ad.`;
+      document.getElementById('tag-auto').textContent = `${a.misAdultos}/${a.totalAdultos} ad.`;
+      document.getElementById('lbl-total-titulo').textContent = a.otrosAdultos > 0 ? `Tu parte (${a.misAdultos} de ${a.totalAdultos} adultos 18+)` : 'Total para tu familia';
+      document.getElementById('total-usd').textContent = formatUSD(a.totalUSD);
+      document.getElementById('total-ars').textContent = `${formatARS(a.totalUSD * dolar)} ARS hoy`;
+
+      // Ahorros
+      const ahorradoARS = ahorros.reduce((acc, i) => acc + i.monto, 0);
+      const ahorradoUSD = dolar > 0 ? ahorradoARS / dolar : 0;
+      const pct = a.totalUSD > 0 ? Math.min(100, (ahorradoUSD / a.totalUSD) * 100) : 0;
+      document.getElementById('ahorrado-ars').textContent = formatARS(ahorradoARS);
+      document.getElementById('ahorrado-usd').textContent = formatUSD(ahorradoUSD);
+      document.getElementById('porcentaje').textContent = pct.toFixed(1) + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+
+      ['25','50','75','100'].forEach(p => document.getElementById('m-' + p).classList.toggle('unlocked', pct >= Number(p)));
+
+      const faltaUSD = Math.max(0, a.totalUSD - ahorradoUSD);
+      document.getElementById('meta-texto').textContent = `Para llegar en ${mesesAhorro} meses, necesitás ahorrar:`;
+      document.getElementById('cuota-mensual-ars').textContent = formatARS((faltaUSD / mesesAhorro) * dolar) + ' ARS';
+      document.getElementById('cuota-mensual-usd').textContent = `${formatUSD(faltaUSD / mesesAhorro)} / mes`;
+
+      const elHist = document.getElementById('historial');
+      elHist.innerHTML = '';
+      ahorros.slice().reverse().forEach((item, idx) => {
+        const real = ahorros.length - 1 - idx;
+        const d = document.createElement('div');
+        d.className = 'history-item';
+        d.innerHTML = `<span>${item.fecha}</span><div><strong>+${formatARS(item.monto)}</strong><button class="btn-del" onclick="borrarAporte(${real})">✕</button></div>`;
+        elHist.appendChild(d);
+      });
+    }
+
+    // Exportar PDF 1 hoja
+    document.getElementById('btn-exportar-pdf').addEventListener('click', () => {
+      const tipoDolar = document.getElementById('tipo-dolar').value;
+      const dolarNombre = document.getElementById('tipo-dolar').selectedOptions[0].text;
+      const dolar = cotizaciones[tipoDolar] || 1645;
+      const mesIdx = parseInt(document.getElementById('mes-viaje').value);
+      const temp = TEMPORADAS[mesIdx];
+      const mesesAhorro = parseInt(document.getElementById('meses').value) || 1;
+      const a = calcularParaMes(mesIdx);
+      const parquesElegidos = parkChecks.filter(c => c.checked).map(c => c.closest('.park-chip').querySelector('.park-info span').textContent);
+      const ahorradoARS = ahorros.reduce((acc, i) => acc + i.monto, 0);
+      const ahorradoUSD = dolar > 0 ? ahorradoARS / dolar : 0;
+      const pct = a.totalUSD > 0 ? Math.min(100, (ahorradoUSD / a.totalUSD) * 100) : 0;
+      const faltaUSD = Math.max(0, a.totalUSD - ahorradoUSD);
+
+      document.getElementById('print-summary').innerHTML = `
+        <div class="pdf-header">
+          <div><h1>Presupuesto — Orlando 2028</h1><div style="font-size:9.5pt;color:#475569;">${temp.nombre} (${temp.estacion}, ${temp.temp}) · ${a.dias} noches · ${temp.label}</div></div>
+          <div class="pdf-meta">Emitido el ${new Date().toLocaleDateString('es-AR')}<br>${dolarNombre}: <strong>${formatARS(dolar)}</strong></div>
+        </div>
+        <div class="pdf-grid">
+          <div class="pdf-box"><h3>Grupo y División</h3><div><strong>Tu familia:</strong> ${a.miFamilia} personas</div><div><strong>Conviven:</strong> ${a.totalViven} personas</div><div><strong>Dividen casa/auto:</strong> ${a.totalAdultos} adultos (18+)</div></div>
+          <div class="pdf-box"><h3>Logística</h3><div><strong>Casa:</strong> ${a.plan.nombreCasa}</div><div><strong>Vehículos:</strong> ${a.plan.autosTexto}</div><div><strong>Parques (${parquesElegidos.length}):</strong> ${parquesElegidos.join(', ') || 'Ninguno'}</div></div>
+        </div>
+        <table class="pdf-table">
+          <thead><tr><th>Concepto</th><th>Detalle</th><th>USD</th></tr></thead>
+          <tbody>
+            <tr><td>✈️ Vuelos</td><td>Tu familia</td><td>${formatUSD(a.vuelos)}</td></tr>
+            <tr><td>🎟️ Parques</td><td>${parquesElegidos.length} elegidos</td><td>${formatUSD(a.parques)}</td></tr>
+            <tr><td>🍔 Comida</td><td>Por persona real (${a.estiloComida})</td><td>${formatUSD(a.comidas)}</td></tr>
+            <tr><td>🏠 Casa (${a.dias} noches)</td><td>${a.misAdultos}/${a.totalAdultos} adultos</td><td>${formatUSD(a.hotel)}</td></tr>
+            <tr><td>🚗 Auto(s) + Nafta + Peajes</td><td>${a.misAdultos}/${a.totalAdultos} adultos</td><td>${formatUSD(a.autoYExtras)}</td></tr>
+          </tbody>
+        </table>
+        <div class="pdf-total"><div><strong>TOTAL ESTIMADO TU FAMILIA</strong></div><div style="text-align:right;"><div class="usd">${formatUSD(a.totalUSD)}</div><div style="font-size:9.5pt;color:#475569;">${formatARS(a.totalUSD * dolar)} ARS hoy</div></div></div>
+        <div class="pdf-grid" style="margin-bottom:0;">
+          <div class="pdf-box"><h3>Ahorro actual</h3><div><strong>Progreso:</strong> ${pct.toFixed(1)}%</div><div><strong>Ahorrado:</strong> ${formatARS(ahorradoARS)} (${formatUSD(ahorradoUSD)})</div></div>
+          <div class="pdf-box"><h3>Objetivo (${mesesAhorro} meses)</h3><div><strong>Falta:</strong> ${formatUSD(faltaUSD)}</div><div><strong>Cuota:</strong> ${formatARS((faltaUSD / mesesAhorro) * dolar)} / mes</div></div>
+        </div>
+        <div class="pdf-footer"><span>Orlando 2028 Trip Tracker</span><span>Valores estimados</span></div>
+      `;
+      window.print();
+    });
+
+    // Compartir resumen por WhatsApp
+    document.getElementById('btn-compartir-wsp').addEventListener('click', () => {
+      const tipoDolar = document.getElementById('tipo-dolar').value;
+      const dolarNombre = document.getElementById('tipo-dolar').selectedOptions[0].text;
+      const dolar = cotizaciones[tipoDolar] || 1645;
+      const mesIdx = parseInt(document.getElementById('mes-viaje').value);
+      const temp = TEMPORADAS[mesIdx];
+      const mesesAhorro = parseInt(document.getElementById('meses').value) || 1;
+      const a = calcularParaMes(mesIdx);
+
+      const parquesElegidos = parkChecks
+        .filter(c => c.checked)
+        .map(c => c.closest('.park-chip').querySelector('.park-info span').textContent);
+
+      const ahorradoARS = ahorros.reduce((acc, i) => acc + i.monto, 0);
+      const ahorradoUSD = dolar > 0 ? ahorradoARS / dolar : 0;
+      const pct = a.totalUSD > 0 ? Math.min(100, (ahorradoUSD / a.totalUSD) * 100) : 0;
+      const faltaUSD = Math.max(0, a.totalUSD - ahorradoUSD);
+      const cuotaARS = (faltaUSD / mesesAhorro) * dolar;
+      const cuotaUSD = faltaUSD / mesesAhorro;
+
+      const mensaje =
+`✨ *PRESUPUESTO ORLANDO 2028* ✨
+📅 *Fecha:* ${temp.nombre} (${temp.estacion}, ${temp.temp}) · ${a.dias} noches
+💵 *Referencia:* ${dolarNombre} ${formatARS(dolar)}
+
+👥 *Grupo:*
+• Mi familia: ${a.miFamilia} personas
+• Conviven en la casa: ${a.totalViven} personas
+• Dividen casa/auto: ${a.totalAdultos} adultos (18+)
+
+🏠 *Logística recomendada:*
+• ${a.plan.nombreCasa} + ${a.plan.autosTexto}
+• Casa: ${formatUSD(a.costoCasaAdultoNoche)}/noche por adulto
+
+🎟️ *Parques (${parquesElegidos.length}):*
+${parquesElegidos.length ? parquesElegidos.join(', ') : 'Ninguno'}
+
+💰 *Desglose (mi parte):*
+• Vuelos: ${formatUSD(a.vuelos)}
+• Parques: ${formatUSD(a.parques)}
+• Comida: ${formatUSD(a.comidas)}
+• Casa (${a.misAdultos}/${a.totalAdultos} ad.): ${formatUSD(a.hotel)}
+• Auto(s)+Nafta+Peajes: ${formatUSD(a.autoYExtras)}
+
+🚀 *TOTAL:* *${formatUSD(a.totalUSD)}*
+_(Equivale a ${formatARS(a.totalUSD * dolar)} ARS hoy)_
+
+📊 *Progreso de ahorro:* ${pct.toFixed(1)}%
+• Cuota (${mesesAhorro} meses): *${formatARS(cuotaARS)}/mes* (${formatUSD(cuotaUSD)})`;
+
+      const urlWsp = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+      window.open(urlWsp, '_blank');
+    });
+
+    // Tabs en celular
+    document.querySelectorAll('.mobile-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mobile-nav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mobile-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('btn-apply-month').addEventListener('click', () => {
+      if (mesSugerido !== null) { document.getElementById('mes-viaje').value = mesSugerido; actualizarTodo(); }
+    });
+    function borrarAporte(i) { ahorros.splice(i, 1); localStorage.setItem('disney_ahorros_v2', JSON.stringify(ahorros)); actualizarTodo(); }
+    inputs.forEach(i => i.addEventListener('input', actualizarTodo));
+    parkChecks.forEach(c => c.addEventListener('change', actualizarTodo));
+    document.getElementById('btn-sumar').addEventListener('click', () => {
+      const inp = document.getElementById('nuevo-aporte'), m = parseFloat(inp.value);
+      if (!m || m <= 0) return;
+      ahorros.push({ monto: m, fecha: new Date().toLocaleDateString('es-AR') });
+      localStorage.setItem('disney_ahorros_v2', JSON.stringify(ahorros));
+      inp.value = ''; actualizarTodo();
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('¿Borrar todo el historial de ahorros?')) {
+        ahorros = []; localStorage.removeItem('disney_ahorros_v2'); actualizarTodo();
+      }
+    });
+
+    obtenerDolares();
+    // Pestañas superiores (PC)
+    document.querySelectorAll('.top-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.top-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.dataset.view;
+        document.querySelector('.main-grid').style.display = view === 'main-grid' ? 'grid' : 'none';
+        document.getElementById('sec-info').style.display = view === 'sec-info' ? 'block' : 'none';
+      });
+    });
+
+    // Checklist persistente
+    const savedChecks = JSON.parse(localStorage.getItem('orlando_checklist')) || {};
+    document.querySelectorAll('.trip-check').forEach(chk => {
+      chk.checked = !!savedChecks[chk.dataset.key];
+      chk.addEventListener('change', () => {
+        savedChecks[chk.dataset.key] = chk.checked;
+        localStorage.setItem('orlando_checklist', JSON.stringify(savedChecks));
+      });
+    });
+
+
+
+  </script>
+</body>
+</html>
